@@ -7,6 +7,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // a fresh angle, not a blend of familiar fantasy name parts.
 const ENTRY = "The Quiet Apocalypse";
 
+const CHAR_LIMIT = 60;
+const entryLen = [...ENTRY].length;
+if (ENTRY.trim().length === 0 || entryLen > CHAR_LIMIT || ENTRY.includes("\n")) {
+  console.error(
+    `Invalid entry: ${entryLen} chars (limit ${CHAR_LIMIT}), must be a non-blank single line within the limit.`,
+  );
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
